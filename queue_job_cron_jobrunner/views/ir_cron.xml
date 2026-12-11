@@ -11,6 +11,11 @@
         <field name="arch" type="xml">
             <field name="priority" position="after">
                 <field name="queue_job_runner" invisible="model_name != 'queue.job'" />
+                <field
+                    name="queue_job_channels"
+                    invisible="not queue_job_runner"
+                    placeholder="root.invoicing, root.padron"
+                />
             </field>
         </field>
     </record>

@@ -1,7 +1,7 @@
 {
     "name": "Queue Job Cron Jobrunner",
     "summary": "Run jobs without a dedicated JobRunner",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "development_status": "Alpha",
     "author": "Camptocamp SA, Odoo Community Association (OCA)",
     "maintainers": ["ivantodorovich"],
@@ -11,6 +11,7 @@
     "depends": ["queue_job"],
     "data": [
         "data/ir_cron.xml",
+        "data/ir_cron_health.xml",
         "views/ir_cron.xml",
     ],
     "installable": True,
