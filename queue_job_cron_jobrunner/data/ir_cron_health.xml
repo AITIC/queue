@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 AITIC S.A.S - License AGPL-3.0 or later -->
+<odoo noupdate="1">
+    <record id="queue_job_cron_runner_health" model="ir.cron">
+        <field name="name">Queue Job Runner: health check</field>
+        <field name="model_id" ref="queue_job.model_queue_job" />
+        <field name="state">code</field>
+        <field name="code">model._cron_check_runner_health()</field>
+        <field name="user_id" ref="base.user_root" />
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>
