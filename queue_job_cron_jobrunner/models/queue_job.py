@@ -12,7 +12,7 @@ from io import StringIO
 
 from psycopg2 import OperationalError
 
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 from odoo.service.model import PG_CONCURRENCY_ERRORS_TO_RETRY
 from odoo.tools import SQL, config
 
@@ -167,7 +167,7 @@ class QueueJob(models.Model):
                 # whole queue busy.
                 if err.pgcode not in PG_CONCURRENCY_ERRORS_TO_RETRY:
                     raise
-                message = tools.ustr(err.pgerror, errors="replace")
+                message = err.pgerror or ""
                 if job.max_retries and job.retry >= job.max_retries:
                     raise FailedJobError(
                         f"Max. retries ({job.max_retries}) reached on a "
